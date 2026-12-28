@@ -3,7 +3,7 @@
 import { sectionName } from "./model.js";
 import { focus, selectMission, selectSection } from "./navigate.js";
 import { draw } from "./render.js";
-import { $, S, emit, on } from "./state.js";
+import { $, S, on } from "./state.js";
 
 const LABELS = {
   grid: "Piece outlines",
