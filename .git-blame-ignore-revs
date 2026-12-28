@@ -1,0 +1,11 @@
+# Commits that only re-wrapped lines, which git blame looks through.
+#
+# Opt in once per clone with:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# GitHub reads this file by itself.
+
+# Format the viewer with Prettier
+077c394acbe4069e6d1ce184787b58f740e8b4bc
+
+# Break the prose a sentence to a line
+08dc436b0dd7014c3fb114abb0513af23a874528
