@@ -26,8 +26,10 @@ function close(id) {
 }
 
 export function buildDialogs() {
-  $("shortcutsBody").innerHTML = SHORTCUTS.map(([keys, what]) =>
-    `<div class="sc-row"><span class="sc-keys">${keys.map((k) => `<kbd>${k}</kbd>`).join("")}</span>${what}</div>`).join("");
+  $("shortcutsBody").innerHTML = SHORTCUTS.map(
+    ([keys, what]) =>
+      `<div class="sc-row"><span class="sc-keys">${keys.map((k) => `<kbd>${k}</kbd>`).join("")}</span>${what}</div>`,
+  ).join("");
 
   const s = stats(S.data);
   $("aboutBody").innerHTML = `
@@ -60,7 +62,10 @@ export function buildDialogs() {
     rel="noopener">Oddworld Map</a>.</p>
     <p><a href="mailto:${["hello", "retroatlas.org"].join("@")}">Get in touch</a></p>`;
 
-  for (const [btn, id] of [["shortcutsClose", "shortcutsOverlay"], ["aboutClose", "aboutOverlay"]]) {
+  for (const [btn, id] of [
+    ["shortcutsClose", "shortcutsOverlay"],
+    ["aboutClose", "aboutOverlay"],
+  ]) {
     $(btn).onclick = () => close(id);
   }
   for (const id of ["shortcutsOverlay", "aboutOverlay"]) {

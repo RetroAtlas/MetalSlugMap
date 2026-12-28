@@ -7,7 +7,7 @@ import { $, S, emit, toWorld } from "./state.js";
 
 const cv = $("cv");
 const tip = $("tip");
-const PAGE_ZOOM_MIN = 1.02;   // a pinch settles a hair off 1, so 1 is not "unzoomed"
+const PAGE_ZOOM_MIN = 1.02; // a pinch settles a hair off 1, so 1 is not "unzoomed"
 
 // The canvas takes touch gestures for itself, which would also swallow the
 // pinch that ends a browser page zoom; while one is in effect it hands
@@ -24,7 +24,7 @@ if (vv) {
   syncPageZoom();
 }
 
-const pointers = new Map();   // live pointerId -> {x, y} in canvas space
+const pointers = new Map(); // live pointerId -> {x, y} in canvas space
 let pan = null;
 let moved = 0;
 let pinch = 0;
@@ -64,7 +64,7 @@ cv.addEventListener("pointermove", (e) => {
     const [a, b] = pointers.values();
     const dist = Math.hypot(a.x - b.x, a.y - b.y);
     if (pageZoomed) {
-      pinch = dist;   // resuming from a stale baseline would jump the map
+      pinch = dist; // resuming from a stale baseline would jump the map
       return;
     }
     if (dist && pinch) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, dist / pinch);
@@ -80,7 +80,7 @@ cv.addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch") tip.hidden = true;
     return;
   }
-  if (e.pointerType === "touch") return;   // a finger has no hover to report
+  if (e.pointerType === "touch") return; // a finger has no hover to report
 
   const w = toWorld(cv, p.x, p.y);
   const hit = pieceAt(w.x, w.y);
@@ -99,21 +99,25 @@ function showTip(at, sx, sy) {
   const p = at.piece;
   const rows = at.object
     ? [
-      ["kind", "animated object"],
-      ["frames", p.frames.length],
-      ["size", `${p.tw}×${p.th} tiles · ${p.w}×${p.h}px`],
-      ["art", p.art],
-    ]
-    : p.page
-      ? [["kind", "sprite page"], ["page", p.page],
-        ["size", `${p.w}×${p.h}px`], ["bank", p.art]]
-      : [
-        ["lane", p.group === 0 ? "0 — main" : `${p.group}`],
+        ["kind", "animated object"],
+        ["frames", p.frames.length],
         ["size", `${p.tw}×${p.th} tiles · ${p.w}×${p.h}px`],
-        ["at", `${p.x}, ${p.y}`],
-        ["joins left", p.joins ? "yes" : "no — separate strip"],
-        ["art", `${p.art} (fit ${p.fit})`],
-      ];
+        ["art", p.art],
+      ]
+    : p.page
+      ? [
+          ["kind", "sprite page"],
+          ["page", p.page],
+          ["size", `${p.w}×${p.h}px`],
+          ["bank", p.art],
+        ]
+      : [
+          ["lane", p.group === 0 ? "0 — main" : `${p.group}`],
+          ["size", `${p.tw}×${p.th} tiles · ${p.w}×${p.h}px`],
+          ["at", `${p.x}, ${p.y}`],
+          ["joins left", p.joins ? "yes" : "no — separate strip"],
+          ["art", `${p.art} (fit ${p.fit})`],
+        ];
   tip.innerHTML = rows.map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join("");
   tip.hidden = false;
   const box = tip.getBoundingClientRect();
@@ -148,7 +152,7 @@ function endPointer(e) {
 cv.addEventListener("pointerup", endPointer);
 cv.addEventListener("pointercancel", endPointer);
 cv.addEventListener("pointerleave", () => {
-  if (pointers.size) return;   // a captured drag only leaves after release
+  if (pointers.size) return; // a captured drag only leaves after release
   tip.hidden = true;
   if (S.hover) {
     S.hover = null;
@@ -156,11 +160,15 @@ cv.addEventListener("pointerleave", () => {
   }
 });
 
-cv.addEventListener("wheel", (e) => {
-  e.preventDefault();
-  const r = cv.getBoundingClientRect();
-  zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015));
-}, { passive: false });
+cv.addEventListener(
+  "wheel",
+  (e) => {
+    e.preventDefault();
+    const r = cv.getBoundingClientRect();
+    zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015));
+  },
+  { passive: false },
+);
 
 function zoomAt(sx, sy, factor) {
   const w = toWorld(cv, sx, sy);
@@ -173,8 +181,12 @@ function zoomAt(sx, sy, factor) {
 }
 
 const TOGGLES = {
-  g: "grid", l: "labels", o: "objects",
-  s: "seams", d: "dim", t: "checker",
+  g: "grid",
+  l: "labels",
+  o: "objects",
+  s: "seams",
+  d: "dim",
+  t: "checker",
 };
 
 addEventListener("keydown", (e) => {
@@ -190,7 +202,10 @@ addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const pan = e.shiftKey ? 240 : 80;
   const moves = {
-    ArrowLeft: [-pan, 0], ArrowRight: [pan, 0], ArrowUp: [0, -pan], ArrowDown: [0, pan],
+    ArrowLeft: [-pan, 0],
+    ArrowRight: [pan, 0],
+    ArrowUp: [0, -pan],
+    ArrowDown: [0, pan],
   };
   if (moves[e.key]) {
     e.preventDefault();
@@ -215,11 +230,26 @@ addEventListener("keydown", (e) => {
     zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 0.8);
     return;
   }
-  if (e.key === "[") { stepSection(-1); return; }
-  if (e.key === "]") { stepSection(1); return; }
-  if (e.key === "?") { emit("dialog", "shortcuts"); return; }
-  if (e.key === "i") { emit("dialog", "place"); return; }
-  if (e.key === "e") { exportPng(); return; }
+  if (e.key === "[") {
+    stepSection(-1);
+    return;
+  }
+  if (e.key === "]") {
+    stepSection(1);
+    return;
+  }
+  if (e.key === "?") {
+    emit("dialog", "shortcuts");
+    return;
+  }
+  if (e.key === "i") {
+    emit("dialog", "place");
+    return;
+  }
+  if (e.key === "e") {
+    exportPng();
+    return;
+  }
   const t = TOGGLES[e.key.toLowerCase()];
   if (t) {
     S.show[t] = !S.show[t];

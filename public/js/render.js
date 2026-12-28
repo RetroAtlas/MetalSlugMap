@@ -172,11 +172,7 @@ function hud() {
     return;
   }
   const b = bounds();
-  const parts = [
-    S.mission.name,
-    sectionName(S.section),
-    `${S.section.pieces.length} pieces`,
-  ];
+  const parts = [S.mission.name, sectionName(S.section), `${S.section.pieces.length} pieces`];
   if (S.section.objects.length) parts.push(`${S.section.objects.length} objects`);
   parts.push(`${b.w}×${b.h}px`, `zoom ${S.cam.z.toFixed(2)}`);
   $("hud").textContent = parts.join(" · ");

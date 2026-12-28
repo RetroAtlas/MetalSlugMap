@@ -16,12 +16,14 @@ function isMobile() {
   return matchMedia("(max-width: 720px)").matches;
 }
 function toggleMenu(open) {
-  document.body.classList.toggle("menu-open",
-    open ?? !document.body.classList.contains("menu-open"));
+  document.body.classList.toggle(
+    "menu-open",
+    open ?? !document.body.classList.contains("menu-open"),
+  );
   resize();
 }
 on("section-changed", () => {
-  if (isMobile()) toggleMenu(false);   // picking one reveals the map behind the drawer
+  if (isMobile()) toggleMenu(false); // picking one reveals the map behind the drawer
 });
 $("menuBtn").onclick = () => toggleMenu();
 $("scrim").onclick = () => toggleMenu(false);
@@ -34,7 +36,9 @@ function toast(text) {
   el.textContent = text;
   el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 1800);
+  toastTimer = setTimeout(() => {
+    el.hidden = true;
+  }, 1800);
 }
 
 fetch("map_data_msx.json", { cache: "no-store" })

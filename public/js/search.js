@@ -12,8 +12,12 @@ export function buildSearch(data) {
   entries = index(data);
   const bar = $("scopeBar");
   bar.innerHTML = "";
-  for (const [key, label] of [["all", "everything"], ["section", "sections"],
-    ["piece", "pieces"], ["object", "objects"]]) {
+  for (const [key, label] of [
+    ["all", "everything"],
+    ["section", "sections"],
+    ["piece", "pieces"],
+    ["object", "objects"],
+  ]) {
     const b = document.createElement("button");
     b.textContent = label;
     b.classList.toggle("on", key === scope);
@@ -44,22 +48,28 @@ function run(query) {
   const q = query.trim().toLowerCase();
   if (!q) return;
   const terms = q.split(/\s+/);
-  const hits = entries.filter((e) => (scope === "all" || e.kind === scope)
-    && terms.every((t) => e.hay.toLowerCase().includes(t)));
+  const hits = entries.filter(
+    (e) =>
+      (scope === "all" || e.kind === scope) && terms.every((t) => e.hay.toLowerCase().includes(t)),
+  );
   for (const hit of hits.slice(0, 60)) {
     const b = document.createElement("button");
-    const note = hit.kind === "section"
-      ? (hit.s.bank ? `${hit.s.bank} · ${hit.s.pieces.length} pages`
-        : `${hit.s.pieces.length} pieces · ${hit.s.groups.length} lanes`)
-      : hit.kind === "object"
-        ? `${hit.o.frames.length} frames · ${hit.o.tw}×${hit.o.th}`
-        : hit.p.page
-          ? `page ${hit.p.page} · ${hit.p.w}×${hit.p.h}px`
-          : `${hit.p.tw}×${hit.p.th} tiles · lane ${hit.p.group}`;
-    const label = hit.kind === "piece" && hit.p.page
-      ? `${hit.s.file.replace(/\.BIN$/, "")} page ${hit.p.page}` : hit.label;
-    b.innerHTML = `<span class="loc">${hit.m.short}</span> ${label} `
-      + `<span class="dim">· ${note}</span>`;
+    const note =
+      hit.kind === "section"
+        ? hit.s.bank
+          ? `${hit.s.bank} · ${hit.s.pieces.length} pages`
+          : `${hit.s.pieces.length} pieces · ${hit.s.groups.length} lanes`
+        : hit.kind === "object"
+          ? `${hit.o.frames.length} frames · ${hit.o.tw}×${hit.o.th}`
+          : hit.p.page
+            ? `page ${hit.p.page} · ${hit.p.w}×${hit.p.h}px`
+            : `${hit.p.tw}×${hit.p.th} tiles · lane ${hit.p.group}`;
+    const label =
+      hit.kind === "piece" && hit.p.page
+        ? `${hit.s.file.replace(/\.BIN$/, "")} page ${hit.p.page}`
+        : hit.label;
+    b.innerHTML =
+      `<span class="loc">${hit.m.short}</span> ${label} ` + `<span class="dim">· ${note}</span>`;
     b.onclick = () => go(hit);
     box.appendChild(b);
   }

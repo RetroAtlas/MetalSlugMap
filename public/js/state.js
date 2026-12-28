@@ -4,8 +4,8 @@ export const S = {
   data: null,
   mission: null,
   section: null,
-  layout: [],        // [{piece, x, y, layer}] in world space
-  objects: [],       // [{object, x, y}] laid out on the shelf below the stage
+  layout: [], // [{piece, x, y, layer}] in world space
+  objects: [], // [{object, x, y}] laid out on the shelf below the stage
   cam: { x: 0, y: 0, z: 1 },
   hover: null,
   selected: null,
@@ -20,7 +20,7 @@ export const S = {
 };
 
 export const GAP = 28;
-export const SHELF = 56;      // between the stage and the object shelf
+export const SHELF = 56; // between the stage and the object shelf
 
 export const $ = (id) => document.getElementById(id);
 

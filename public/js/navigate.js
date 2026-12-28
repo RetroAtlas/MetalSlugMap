@@ -5,7 +5,7 @@ import { draw } from "./render.js";
 import { $, S, emit } from "./state.js";
 
 const cv = $("cv");
-let camToken = 0;   // bumped on explicit positioning so a deferred fit cannot stomp it
+let camToken = 0; // bumped on explicit positioning so a deferred fit cannot stomp it
 let applying = false;
 let timer = null;
 
@@ -51,8 +51,8 @@ export function fit() {
 }
 
 export function focus(at, zoom) {
-  const z = zoom
-    ?? Math.min(cv.clientWidth / (at.piece.w + 60), cv.clientHeight / (at.piece.h + 60), 3);
+  const z =
+    zoom ?? Math.min(cv.clientWidth / (at.piece.w + 60), cv.clientHeight / (at.piece.h + 60), 3);
   S.cam.z = Math.max(0.05, Math.min(8, z));
   S.cam.x = at.x + at.piece.w / 2 - cv.clientWidth / (2 * S.cam.z);
   S.cam.y = at.y + at.piece.h / 2 - cv.clientHeight / (2 * S.cam.z);
@@ -72,19 +72,24 @@ export function stepSection(delta) {
 
 // ---- permalinks: #MISSION/section/x/y/zoom ------------------------------
 function hashFor() {
-  return `#${S.mission.short}/${sectionName(S.section)}/${Math.round(S.cam.x)}`
-    + `/${Math.round(S.cam.y)}/${S.cam.z.toFixed(2)}`;
+  return (
+    `#${S.mission.short}/${sectionName(S.section)}/${Math.round(S.cam.x)}` +
+    `/${Math.round(S.cam.y)}/${S.cam.z.toFixed(2)}`
+  );
 }
 
 export function pushHash(now) {
   if (applying || !S.section) return;
   clearTimeout(timer);
-  timer = setTimeout(() => {
-    const h = hashFor();
-    if (h === location.hash) return;
-    if (now) location.hash = h;
-    else history.replaceState(null, "", h);
-  }, now ? 0 : 300);
+  timer = setTimeout(
+    () => {
+      const h = hashFor();
+      if (h === location.hash) return;
+      if (now) location.hash = h;
+      else history.replaceState(null, "", h);
+    },
+    now ? 0 : 300,
+  );
 }
 
 export function applyHash() {

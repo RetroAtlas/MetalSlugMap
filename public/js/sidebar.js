@@ -6,9 +6,11 @@ import { draw } from "./render.js";
 import { $, S, emit, on } from "./state.js";
 
 const LABELS = {
-  grid: "Piece outlines", labels: "Size labels (zoomed)",
+  grid: "Piece outlines",
+  labels: "Size labels (zoomed)",
   objects: "Animated objects",
-  seams: "Mark broken joins", dim: "Dim secondary lanes",
+  seams: "Mark broken joins",
+  dim: "Dim secondary lanes",
   checker: "Transparency checkerboard",
 };
 const KEYS = { grid: "g", labels: "l", objects: "o", seams: "s", dim: "d", checker: "t" };
@@ -58,13 +60,16 @@ function mark(bar, want) {
 }
 
 on("mission-changed", (m) => {
-  [...$("missionBtns").children].forEach((b) => b.classList.toggle("on", b.textContent === m.short));
+  [...$("missionBtns").children].forEach((b) =>
+    b.classList.toggle("on", b.textContent === m.short),
+  );
   const bar = $("sectionBtns");
   bar.innerHTML = "";
   for (const s of m.sections) {
     const b = document.createElement("button");
     b.textContent = s.step;
-    b.title = s.bank ? `${s.bank} — ${s.file}, ${s.pieces.length} pages`
+    b.title = s.bank
+      ? `${s.bank} — ${s.file}, ${s.pieces.length} pages`
       : `${s.file} — ${s.pieces.length} pieces, ${s.groups.length} lanes`;
     b.dataset.key = s.file;
     b.onclick = () => selectSection(s);
@@ -82,8 +87,8 @@ on("section-changed", (s) => {
     const p = at.piece;
     const note = p.page
       ? `page ${p.page} · ${p.w}×${p.h}px`
-      : `${p.tw}×${p.th} tiles · ${p.group === 0 ? "main lane" : `lane ${p.group}`}`
-        + (p.joins || !p.x ? "" : " · break");
+      : `${p.tw}×${p.th} tiles · ${p.group === 0 ? "main lane" : `lane ${p.group}`}` +
+        (p.joins || !p.x ? "" : " · break");
     b.innerHTML = `${i + 1}. <span class="dim">${note}</span>`;
     b.dataset.key = at.piece.png;
     b.onclick = () => focus(at);
@@ -95,8 +100,9 @@ on("section-changed", (s) => {
   $("objectHead").hidden = !S.objects.length;
   S.objects.forEach((at, i) => {
     const b = document.createElement("button");
-    b.innerHTML = `${i + 1}. <span class="dim">${at.piece.frames.length} frames · `
-      + `${at.piece.tw}×${at.piece.th} tiles</span>`;
+    b.innerHTML =
+      `${i + 1}. <span class="dim">${at.piece.frames.length} frames · ` +
+      `${at.piece.tw}×${at.piece.th} tiles</span>`;
     b.dataset.key = at.piece.id;
     b.onclick = () => focus(at);
     objects.appendChild(b);
@@ -115,16 +121,31 @@ on("selection-changed", (at) => {
   }
   const p = at.piece;
   const rows = at.object
-    ? [["Kind", "Animated object"], ["Frames", p.frames.length],
-      ["Tiles", `${p.tw}×${p.th}`], ["Pixels", `${p.w}×${p.h}`], ["Art state", p.art]]
+    ? [
+        ["Kind", "Animated object"],
+        ["Frames", p.frames.length],
+        ["Tiles", `${p.tw}×${p.th}`],
+        ["Pixels", `${p.w}×${p.h}`],
+        ["Art state", p.art],
+      ]
     : p.page
-      ? [["Kind", "Sprite page"], ["Page", p.page], ["Pixels", `${p.w}×${p.h}`], ["Bank", p.art]]
-      : [["Lane", p.group === 0 ? "0 — main" : `${p.group}`],
-        ["Tiles", `${p.tw}×${p.th}`], ["Pixels", `${p.w}×${p.h}`],
-        ["Position", `${p.x}, ${p.y}`], ["Joins", p.joins ? "yes" : "no"],
-        ["Art state", `${p.art} · fit ${p.fit}`]];
-  panel.innerHTML = `<h3>${sectionName(S.section)}</h3>`
-    + rows.map(([k, v]) => `<div class="pp-row"><span>${k}</span><b>${v}</b></div>`).join("");
+      ? [
+          ["Kind", "Sprite page"],
+          ["Page", p.page],
+          ["Pixels", `${p.w}×${p.h}`],
+          ["Bank", p.art],
+        ]
+      : [
+          ["Lane", p.group === 0 ? "0 — main" : `${p.group}`],
+          ["Tiles", `${p.tw}×${p.th}`],
+          ["Pixels", `${p.w}×${p.h}`],
+          ["Position", `${p.x}, ${p.y}`],
+          ["Joins", p.joins ? "yes" : "no"],
+          ["Art state", `${p.art} · fit ${p.fit}`],
+        ];
+  panel.innerHTML =
+    `<h3>${sectionName(S.section)}</h3>` +
+    rows.map(([k, v]) => `<div class="pp-row"><span>${k}</span><b>${v}</b></div>`).join("");
   panel.hidden = false;
 });
 

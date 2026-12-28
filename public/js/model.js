@@ -33,13 +33,17 @@ export function spriteMission(data) {
       y += p.h + GAP;
       return at;
     });
-    return { file: bank.file, step: bank.file.replace(/\.BIN$/, "").toLowerCase(),
-      bank: bank.group, runs: "v", groups: [{ w: 0, h: y, pieces: pieces.length }],
-      pieces, objects: [] };
+    return {
+      file: bank.file,
+      step: bank.file.replace(/\.BIN$/, "").toLowerCase(),
+      bank: bank.group,
+      runs: "v",
+      groups: [{ w: 0, h: y, pieces: pieces.length }],
+      pieces,
+      objects: [],
+    };
   });
-  return sections.length
-    ? { short: "SPR", name: "Sprite banks", sprites: true, sections }
-    : null;
+  return sections.length ? { short: "SPR", name: "Sprite banks", sprites: true, sections } : null;
 }
 
 /** A section's pieces at the coordinates the builder solved, plus the shelf. */
@@ -69,9 +73,9 @@ export function index(data) {
         label: sectionName(s),
         hay: s.bank
           ? `${m.short} ${m.name} sprite bank ${s.bank} ${s.file} ${s.pieces.length} pages`
-          : `${m.short} ${m.name} ${sectionName(s)} section ${s.step} `
-            + `${s.groups.length} lanes ${s.pieces.length} pieces `
-            + `${s.runs === 'v' ? 'upright' : 'sideways'}`,
+          : `${m.short} ${m.name} ${sectionName(s)} section ${s.step} ` +
+            `${s.groups.length} lanes ${s.pieces.length} pieces ` +
+            `${s.runs === "v" ? "upright" : "sideways"}`,
       });
       s.pieces.forEach((p, i) => {
         out.push({
@@ -82,8 +86,8 @@ export function index(data) {
           label: `${sectionName(s)} piece ${i + 1}`,
           hay: p.page
             ? `${m.short} sprite page ${i + 1} ${s.bank} ${s.file} ${p.w}x${p.h}px`
-            : `${m.short} ${m.name} ${sectionName(s)} piece ${i + 1} `
-              + `${p.tw}x${p.th} tiles ${p.w}x${p.h}px lane ${p.group} art ${p.art}`,
+            : `${m.short} ${m.name} ${sectionName(s)} piece ${i + 1} ` +
+              `${p.tw}x${p.th} tiles ${p.w}x${p.h}px lane ${p.group} art ${p.art}`,
         });
       });
       s.objects.forEach((o, i) => {
@@ -93,8 +97,9 @@ export function index(data) {
           s,
           o,
           label: `${sectionName(s)} object ${i + 1}`,
-          hay: `${m.short} ${m.name} ${sectionName(s)} object prop animated `
-            + `${o.frames.length} frames ${o.tw}x${o.th} tiles ${o.w}x${o.h}px art ${o.art}`,
+          hay:
+            `${m.short} ${m.name} ${sectionName(s)} object prop animated ` +
+            `${o.frames.length} frames ${o.tw}x${o.th} tiles ${o.w}x${o.h}px art ${o.art}`,
         });
       });
     }
