@@ -65,6 +65,12 @@ Guidance for AI agents working in this repo. Read [README.md](README.md) first f
 - A tilemap usually follows the tile list its indices mean, but some files (`X21_00`, `X52_00`, `X4_042`, `X4_074`) put **every tilemap first and the list after them**, so a map with no list before it takes the next one. A file with no list at all (`X3_12`) is skipped — its indices belong to a list held elsewhere.
 - Multi-part missions share structure across their sub-stage files (`X51/X52/X53`) — diffing sub-stages of one mission is the fastest way into an unknown table.
 
+## Before a commit
+
+- `npm test`, `npm run lint` and `npm run format:check`, after `npm ci` once per clone.
+- `python3 -m compileall -q tools/`.
+- `ruff check tools/` at the release [.github/workflows/ci.yml](.github/workflows/ci.yml) pins, which `pipx run ruff==<release> check tools/` runs without installing it.
+
 ## Conventions (inherited from the sibling project)
 
 - One concern per commit; split bundled diffs before committing.
@@ -73,5 +79,8 @@ Guidance for AI agents working in this repo. Read [README.md](README.md) first f
 - Code comments — default to none. A comment earns its place only by recording a durable *why* the code can't show: an invariant, a constraint, a non-obvious trade-off. Keep them generic enough that a routine change doesn't force a comment edit — put a per-item note *inline on the item*, never in a doc-comment that re-describes a set's members (that rots the moment you add one). Don't name consumers or other modules ("used by X", "the way the sibling project does"); don't narrate history ("was previously…"); don't restate a constant's value or units. Comment footprint matches code footprint. An absent comment never goes stale.
 - No game owns unsuffixed defaults: everything game-specific carries its prefix (`msx`, later `ms1`/`ms2`) in files, identifiers and paths. Do not reintroduce unsuffixed names for Metal Slug X just because it came first.
 - Tooling is dependency-free Python 3 (standard library only); `tools/png.py` is a minimal writer rather than a Pillow dependency.
-- The Pages deploy is a job in [.github/workflows/ci.yml](.github/workflows/ci.yml), copied from OddworldMap's with its action versions. A check belongs in the same file and in the deploy's `needs`; one in a workflow of its own would gate nothing.
-- The contact address is never written out under `public/`: the About joins it from its parts, out of reach of scrapers that read the source.
+- The Pages deploy is the last job of [.github/workflows/ci.yml](.github/workflows/ci.yml) and `needs` every other job in it, so a push to `main` publishes only what passed; a check that lands in a workflow of its own would gate nothing.
+- The site is uploaded in a job of its own beside the checks, since GitHub can list an artifact some time after its upload and a deploy that looks too soon finds none.
+- Every module and partial under `public/` is held under 800 lines, and every test and tool under 1,000, by `tests/unit/sizes.test.js`; a change that would push a file past its cap splits it first, in a commit of its own, a subject to a file.
+- Prettier owns js/css/html formatting (`.prettierrc`: printWidth 100, defaults otherwise), and its version is pinned exactly because its output depends on it: bump it deliberately, reformat the tree in a commit of its own and list that commit in `.git-blame-ignore-revs`.
+- The contact address is never written out under `public/`: the About joins it from its parts, out of reach of scrapers that read the source, and a unit test holds the source to that.

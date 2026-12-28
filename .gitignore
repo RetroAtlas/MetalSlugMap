@@ -16,3 +16,6 @@ __pycache__/
 
 # local preview config
 .claude/
+
+# Node
+node_modules/

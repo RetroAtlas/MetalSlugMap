@@ -74,6 +74,16 @@ Unlike Oddworld — where a community decompilation ([alive_reversing](https://g
 - `tools/build_map.py` — CLI that renders every piece in the game and emits the viewer's data.
 - `public/` — the viewer: `index.html`, `css/main.css`, the ES modules under `js/`, plus the generated `map_data_msx.json` and `pieces/msx/`.
 
+## Checks
+
+```bash
+npm ci
+npm run format:check && npm run lint && npm test
+python3 -m compileall -q tools/ && pipx run ruff==0.16.0 check tools/
+```
+
+which is what CI runs on every push, before it deploys `public/`. The site and the tools need none of it to run.
+
 ## Naming
 
 Every game-specific name carries its game prefix from day one (`msx` for Metal Slug X), leaving room for other Metal Slug titles (`ms1`, `ms2`, …) without renaming. No game owns the unsuffixed default.
