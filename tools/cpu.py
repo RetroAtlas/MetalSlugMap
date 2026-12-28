@@ -9,7 +9,6 @@ There is no GPU, no sound and no disc here. Writes to hardware registers are
 swallowed and reads give zero, which is all the placement code needs: it moves
 values around in RAM and calls routines that this module intercepts.
 """
-import struct
 
 RAM_SIZE = 2 * 1024 * 1024
 SCRATCH = 0x1F800000

@@ -12,7 +12,6 @@ share a slot. --disc defaults to $METAL_SLUG_DISC_X.
 """
 import argparse
 import os
-import re
 import struct
 import sys
 from pathlib import Path

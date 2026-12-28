@@ -20,7 +20,7 @@ the same file forever, so leaving it unanswered stalls the game outright.
 import struct
 
 from cpu import Cpu, Halt
-from manifest import COUNT, TABLE, entries
+from manifest import TABLE, entries
 
 EXE = "SLUS_012.12"
 CD_LOAD = 0x8001db64        # takes a manifest entry, streams the file to its address

@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from disc import Disc
 from png import write_png
-from render import TILE, best_state, draw
+from render import best_state, draw
 from section import load_order, pieces, stream
 
 
