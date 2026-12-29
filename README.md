@@ -124,6 +124,6 @@ No game owns the unsuffixed default.
 
 ## Licensing
 
-Copyright (C) 2026 mariobob, under GPL-2.0 (see [LICENSE](LICENSE)).
+Copyright (C) 2026 mariobob, under GPL-3.0 or any later version (see [LICENSE](LICENSE)).
 The licence covers the code here and nothing else: the tooling ships no game code, and the extracted imagery is © SNK, presented for research and preservation.
 A rights holder who wants something taken down can write to hello@retroatlas.org.
