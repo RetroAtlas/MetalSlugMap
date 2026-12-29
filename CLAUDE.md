@@ -201,6 +201,8 @@ The sibling project [OddworldMap](https://github.com/MagogCartel/OddworldMap) is
 - The prose of the Markdown files breaks by sentence, never at a width: a line ends with its sentence, and in a sentence of more than 200 characters with each semicolon or colon that ends a clause too.
   `node tools/prose.js` does the breaking, and a unit test fails a file it would change.
   A diff then shows the sentences an edit touched.
+- A paragraph or a list item of the Markdown files makes one point, in at most 1,000 characters, whatever lines it runs over.
+  A unit test fails a longer one, which is cut where its sentences join, a point to each.
 - Code comments — default to none.
   A comment earns its place only by recording a durable *why* the code can't show: an invariant, a constraint, a non-obvious trade-off.
   Keep them generic enough that a routine change doesn't force a comment edit — put a per-item note *inline on the item*, never in a doc-comment that re-describes a set's members (that rots the moment you add one).
