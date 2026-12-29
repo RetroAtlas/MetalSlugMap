@@ -217,6 +217,8 @@ The sibling project [OddworldMap](https://github.com/MagogCartel/OddworldMap) is
 - The site is uploaded in a job of its own beside the checks, since GitHub can list an artifact some time after its upload and a deploy that looks too soon finds none.
 - Every module and partial under `public/` is held under 800 lines, and every test and tool under 1,000, by `tests/unit/sizes.test.js`;
   a change that would push a file past its cap splits it first, in a commit of its own, a subject to a file.
+- Each Markdown file outside a `backlog/`, whose items are working records, has a row in `tests/unit/sizes.test.js`, at the next thousand words above its size:
+  a commit that outgrows one cuts first, and raises it only for what belongs in that doc, so that the growth shows in the diff.
 - Prettier owns js/css/html formatting (`.prettierrc`: printWidth 100, defaults otherwise), and its version is pinned exactly because its output depends on it:
   bump it deliberately, reformat the tree in a commit of its own and list that commit in `.git-blame-ignore-revs`.
 - The contact address is never written out under `public/`: the About joins it from its parts, out of reach of scrapers that read the source, and a unit test holds the source to that.
